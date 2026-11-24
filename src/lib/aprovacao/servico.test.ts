@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { gerarToken, hashDoToken } from "@/lib/links/token";
-import { TAMANHO_MAXIMO_AUDIO } from "./limites";
+import { LIMITE_COMENTARIO, TAMANHO_MAXIMO_AUDIO } from "./limites";
 import { MENSAGENS, registrarDecisao, type DependenciasDecisao, type EventoRegistrado } from "./servico";
 
 const POST_ID = "11111111-1111-4111-8111-111111111111";
@@ -83,12 +83,24 @@ describe("registrarDecisao", () => {
     expect(d.registrar).not.toHaveBeenCalled();
   });
 
+  it("aceita comentário longo, até 10.000 caracteres", async () => {
+    expect(LIMITE_COMENTARIO).toBe(10_000);
+    const d = deps();
+    const r = await registrarDecisao(
+      { token: gerarToken(), postId: POST_ID, acao: "changes_requested", comentario: "x".repeat(LIMITE_COMENTARIO) },
+      d,
+    );
+    expect(r.ok).toBe(true);
+    expect(d.registrar).toHaveBeenCalled();
+  });
+
   it("recusa comentário longo demais", async () => {
     const r = await registrarDecisao(
-      { token: gerarToken(), postId: POST_ID, acao: "changes_requested", comentario: "x".repeat(2001) },
+      { token: gerarToken(), postId: POST_ID, acao: "changes_requested", comentario: "x".repeat(LIMITE_COMENTARIO + 1) },
       deps(),
     );
     expect(r).toEqual({ ok: false, erro: MENSAGENS.comentarioLongo });
+    expect(MENSAGENS.comentarioLongo).toBe("O comentário pode ter no máximo 10.000 caracteres.");
   });
 
   it.each([

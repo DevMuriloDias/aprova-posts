@@ -6,6 +6,9 @@ import { Carrossel } from "@/components/feed/carrossel";
 import { GravadorAudio } from "@/components/gravador-audio";
 import { StatusPostSelo } from "@/components/status-post";
 import { LIMITE_COMENTARIO } from "@/lib/aprovacao/limites";
+
+/** A partir de quantos caracteres restantes o cliente vê o aviso do limite. */
+const AVISO_LIMITE = 500;
 import type {
   ClienteDaPagina,
   Decisao,
@@ -68,6 +71,8 @@ export function CartaoPost({ post, cliente, decidir, aoDecidir }: Props) {
       aoDecidir(resultado);
     });
   }
+
+  const restantes = LIMITE_COMENTARIO - comentario.length;
 
   const legendaLonga = post.legenda.length > LEGENDA_CURTA;
   const legenda =
@@ -142,10 +147,19 @@ export function CartaoPost({ post, cliente, decidir, aoDecidir }: Props) {
               value={comentario}
               onChange={(e) => setComentario(e.target.value)}
               maxLength={LIMITE_COMENTARIO}
-              rows={3}
+              rows={5}
+              aria-describedby={restantes <= AVISO_LIMITE ? `${idComentario}-limite` : undefined}
               placeholder="Ex.: trocar a segunda foto e corrigir o preço na legenda."
-              className="w-full rounded-xl border border-zinc-300 p-3 text-base outline-none focus:border-marca-500 focus:ring-4 focus:ring-marca-100"
+              // Cresce com o texto (até 60% da tela; depois rola).
+              className="max-h-[60vh] min-h-32 w-full resize-y rounded-xl border border-zinc-300 p-3 text-base outline-none [field-sizing:content] focus:border-marca-500 focus:ring-4 focus:ring-marca-100"
             />
+            {restantes <= AVISO_LIMITE && (
+              <p id={`${idComentario}-limite`} aria-live="polite" className="-mt-2 text-right text-xs font-medium text-amber-700">
+                {restantes === 0
+                  ? "Limite de caracteres atingido. Se precisar de mais, grave um áudio."
+                  : `Faltam ${restantes.toLocaleString("pt-BR")} caracteres.`}
+              </p>
+            )}
             <GravadorAudio aoMudar={setAudio} desabilitado={pendente} />
             <div className="grid grid-cols-2 gap-2">
               <button

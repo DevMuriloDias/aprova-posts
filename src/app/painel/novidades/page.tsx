@@ -79,7 +79,7 @@ function ItemNovidade({ item }: { item: Novidade }) {
         <span className="font-semibold">{item.clienteNome}</span>
         {item.legenda ? ` · ${item.legenda}` : ""}
       </p>
-      {item.comentario && <p className="mt-1 text-sm italic text-zinc-700">“{item.comentario}”</p>}
+      {item.comentario && <p className="mt-1 whitespace-pre-line break-words text-sm italic text-zinc-700">“{item.comentario}”</p>}
     </>
   );
 

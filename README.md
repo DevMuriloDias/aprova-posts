@@ -99,7 +99,7 @@ O papel `anon` não tem acesso a nenhuma tabela nem função.
    grava em `approval_events` (com data e hora) e atualiza o status do post.
 5. O painel mostra o status de cada post, o último comentário (ou áudio) e o histórico.
 
-**Áudio:** no "Pedir ajuste", o cliente pode escrever, gravar um áudio de até 3 minutos, ou os
+**Áudio:** no "Pedir ajuste", o cliente pode escrever (até 10.000 caracteres), gravar um áudio de até 3 minutos, ou os
 dois. O servidor valida o link (`get_audio_upload_folder`), grava o arquivo na pasta do post no
 bucket e só então registra o evento; se o registro falhar, o áudio é apagado.
 

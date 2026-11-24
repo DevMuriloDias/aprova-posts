@@ -185,7 +185,7 @@ function Resposta({ evento, anterior }: { evento: EventoNoPainel; anterior: bool
         {anterior ? "Pedido anterior: " : ""}
         {evento.acao === "approved" ? "Aprovado" : "Ajuste pedido"} em {formatarDataHora(evento.em)}
       </p>
-      {evento.comentario && <p className="mt-0.5 italic">“{evento.comentario}”</p>}
+      {evento.comentario && <p className="mt-0.5 whitespace-pre-line break-words italic">“{evento.comentario}”</p>}
       {evento.audioUrl && (
         <audio
           src={evento.audioUrl}
