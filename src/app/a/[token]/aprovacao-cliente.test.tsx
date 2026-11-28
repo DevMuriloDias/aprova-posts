@@ -148,6 +148,36 @@ describe("página de aprovação do cliente", () => {
     expect(screen.getByText("1 com ajuste · 1 aguardando")).toBeInTheDocument();
   });
 
+  it("pedido de ajuste longo: até 10.000 caracteres, com aviso perto do limite", async () => {
+    const decidir = renderizar(
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: "changes_requested",
+        decisao: decisao({ acao: "changes_requested", comentario: "ok" }),
+      }),
+    );
+    const terceiro = cartao(2);
+    await userEvent.click(within(terceiro).getByRole("button", { name: "Pedir ajuste" }));
+    const campo = within(terceiro).getByLabelText(/O que precisa ajustar/);
+    expect(campo).toHaveAttribute("maxLength", "10000");
+
+    // Texto longo (bem acima dos 2.000 de antes) ainda sem aviso.
+    const longo = "Trocar a foto. ".repeat(400); // 6.000 caracteres
+    await userEvent.click(campo);
+    await userEvent.paste(longo);
+    expect(campo).toHaveValue(longo);
+    expect(within(terceiro).queryByText(/Faltam/)).not.toBeInTheDocument();
+
+    await userEvent.paste("x".repeat(3700)); // 9.700: faltam 300
+    expect(within(terceiro).getByText("Faltam 300 caracteres.")).toBeInTheDocument();
+
+    await userEvent.paste("y".repeat(300));
+    expect(within(terceiro).getByText(/Limite de caracteres atingido/)).toBeInTheDocument();
+
+    await userEvent.click(within(terceiro).getByRole("button", { name: "Enviar ajuste" }));
+    expect(String(enviado(decidir).comentario)).toHaveLength(10_000);
+  });
+
   it("mostra o erro quando o link deixou de valer", async () => {
     renderizar(vi.fn().mockResolvedValue({ ok: false, erro: "Este link não está mais ativo." }));
     await userEvent.click(within(cartao(0)).getByRole("button", { name: "Aprovar" }));

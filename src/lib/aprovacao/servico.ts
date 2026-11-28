@@ -13,7 +13,7 @@ export const MENSAGENS = {
   linkInvalido: "Este link não está mais ativo. Peça um novo link a quem enviou os posts.",
   postInvalido: "Este post não está mais disponível para aprovação.",
   semComentario: "Escreva o que precisa ajustar ou grave um áudio.",
-  comentarioLongo: `O comentário pode ter no máximo ${LIMITE_COMENTARIO} caracteres.`,
+  comentarioLongo: `O comentário pode ter no máximo ${LIMITE_COMENTARIO.toLocaleString("pt-BR")} caracteres.`,
   audioFormato: "Não foi possível ler o áudio. Grave de novo.",
   audioGrande: "O áudio ficou grande demais. Grave um áudio mais curto.",
   audioFalhou: "Não foi possível enviar o áudio. Tente de novo.",

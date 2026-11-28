@@ -1,6 +1,6 @@
 // Constantes compartilhadas entre servidor e navegador (sem dependências de servidor).
 
-export const LIMITE_COMENTARIO = 2000;
+export const LIMITE_COMENTARIO = 10_000;
 
 /** Duração máxima da gravação no navegador. */
 export const LIMITE_AUDIO_SEGUNDOS = 3 * 60;
